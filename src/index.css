@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+:root {
+  --bg: 11 15 26;          /* #0b0f1a */
+  --fg: 226 232 240;        /* #e2e8f0 */
+  --accent: 99 102 241;     /* indigo-500 */
+  --accent-2: 236 72 153;   /* pink-500 */
+  --accent-3: 16 185 129;   /* emerald-500 */
+}
+
+html.light {
+  --bg: 244 246 251;
+  --fg: 15 23 42;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(99,102,241,.35); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(99,102,241,.55); }
+
+/* Aurora background */
+.aurora {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
+}
+.aurora::before, .aurora::after {
+  content: ""; position: absolute; width: 60vw; height: 60vw; border-radius: 50%;
+  filter: blur(120px); opacity: .35;
+}
+.aurora::before { background: radial-gradient(circle, #6366f1 0%, transparent 60%); top: -20vw; left: -10vw; animation: drift1 18s ease-in-out infinite; }
+.aurora::after  { background: radial-gradient(circle, #ec4899 0%, transparent 60%); bottom: -25vw; right: -10vw; animation: drift2 22s ease-in-out infinite; }
+@keyframes drift1 { 0%,100% { transform: translate(0,0) } 50% { transform: translate(6vw,4vw) } }
+@keyframes drift2 { 0%,100% { transform: translate(0,0) } 50% { transform: translate(-6vw,-3vw) } }
+
+/* Grid background */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(148,163,184,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148,163,184,.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, #000 40%, transparent 75%);
+}
+
+/* Glass */
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+html.light .glass {
+  background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.65));
+  border: 1px solid rgba(15,23,42,.08);
+}
+
+/* Gradient text */
+.grad-text {
+  background: linear-gradient(90deg,#a5b4fc,#f0abfc,#fca5a5);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Button */
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .65rem 1.15rem; border-radius: .75rem;
+  border: 1px solid rgba(255,255,255,.1);
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
+  font-weight: 500;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 10px 30px -10px rgba(99,102,241,.45); }
+.btn-primary { background: linear-gradient(135deg,#6366f1,#8b5cf6); border-color: transparent; color: white; }
+.btn-primary:hover { box-shadow: 0 10px 40px -10px rgba(139,92,246,.6); }
+
+/* Card hover */
+.card {
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  will-change: transform;
+}
+.card:hover { transform: translateY(-4px); border-color: rgba(139,92,246,.5); box-shadow: 0 20px 50px -20px rgba(99,102,241,.4); }
+
+/* Reveal on scroll */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Marquee */
+.marquee { display: flex; gap: 3rem; width: max-content; animation: marquee 35s linear infinite; }
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+
+/* Progress bar */
+.progress-track { height: 8px; border-radius: 9999px; background: rgba(255,255,255,.06); overflow: hidden; }
+.progress-fill  { height: 100%; background: linear-gradient(90deg,#6366f1,#ec4899); border-radius: 9999px; width: 0; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+
+/* Floating tech icons */
+@keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+.float { animation: floatY 5s ease-in-out infinite; }
+
+/* Typing cursor */
+.caret { display:inline-block; width:2px; height:1em; background:#a5b4fc; margin-left:4px; vertical-align:-2px; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Custom cursor (desktop) */
+@media (hover:hover) and (pointer:fine) {
+  * { cursor: none !important; }
+}
+.c-dot, .c-ring { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; border-radius: 9999px; mix-blend-mode: difference; }
+.c-dot { width: 6px; height: 6px; background: white; transform: translate(-50%,-50%); transition: transform .08s linear; }
+.c-ring { width: 36px; height: 36px; border: 1.5px solid rgba(255,255,255,.8); transform: translate(-50%,-50%); transition: transform .18s ease, width .2s ease, height .2s ease; }
+.c-ring.hover { width: 56px; height: 56px; border-color: #a5b4fc; }
+
+/* Scroll progress */
+.scroll-progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg,#6366f1,#ec4899); z-index: 60; }
+
+/* Glow pulse */
+@keyframes pulseGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(99,102,241,.5) } 50% { box-shadow: 0 0 0 14px rgba(99,102,241,0) } }
+.pulse-glow { animation: pulseGlow 2.2s ease-in-out infinite; }
+
+/* Particles */
+.particle { position: absolute; width: 4px; height: 4px; border-radius: 9999px; background: #a5b4fc; opacity: .7; }
+
+/* Shimmer on cards */
+.shimmer { position: relative; overflow: hidden; }
+.shimmer::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.12) 50%, transparent 60%);
+  transform: translateX(-100%); transition: transform .7s ease;
+}
+.shimmer:hover::after { transform: translateX(100%); }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .marquee, .float, .aurora::before, .aurora::after, .pulse-glow { animation: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
